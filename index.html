@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Proposal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(135deg, #ffd1dc, #ffe6eb);
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      position: relative;
+    }
+    .img-box img {
+      width: 130px;
+      height: 130px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    h2 {
+      color: #d63384;
+      font-size: 20px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      min-height: 60px;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    #yesBtn {
+      background-color: #ff4757;
+      color: white;
+      box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
+      z-index: 1;
+    }
+    #noBtn {
+      background-color: #f1f2f6;
+      color: #2f3542;
+      z-index: 2;
+    }
+    
+    /* Meter Section */
+    .meter-container {
+      display: none;
+    }
+    .meter-text {
+      font-size: 18px;
+      color: #ff4757;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .percentage {
+      font-size: 38px;
+      color: #d63384;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    /* Letter Section */
+    .letter-box {
+      display: none;
+      background: #fff;
+      border: 2px dashed #ff4757;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+    .letter-box p {
+      color: #333;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- ၁။ မေးခွန်း အပိုင်း -->
+    <div id="step1">
+      <div class="img-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z2Z3J3Z3p3Z3p3Z3p3/K1tgb1IUeBO0g/giphy.gif" alt="Cat">
+      </div>
+      <h2>ကိုယ့်တို့ရင်းနှီးတဲ့အဆင့်ကနေ<br>ချစ်သူလုပ်ကြမလား? 🥺🌸</h2>
+      <div class="btn-group">
+        <button id="yesBtn" onclick="startLoveMeter()">❤️ YES</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">❌ NO</button>
+      </div>
+    </div>
+
+    <!-- ၂။ Love Meter အပိုင်း -->
+    <div id="step2" class="meter-container">
+      <div class="img-box">
+        <img src="https://media.giphy.com/media/LpDmM2w93M628b79G8/giphy.gif" alt="Loading">
+      </div>
+      <div class="meter-text" id="statusText">Measuring love level...</div>
+      <div class="percentage" id="percentText">0%</div>
+    </div>
+
+    <!-- ၃။ စာအိတ် အပိုင်း -->
+    <div id="step3" class="letter-box">
+      <h3 style="color: #ff4757;">I KNEW IT! ❤️</h3>
+      <p>
+        Dear Special Someone ✨<br><br>
+        ခင်ဗျားကိုစတွေ့တဲ့နေ့ကစပြီး သဘောကျခဲ့တာပါ ဒါပေမဲ့ စကားတော့မပြောရဲခဲ့ဘူး အခုထိပါပဲအပြင်မှာစကားမပြောရဲတာက ဒီလိုနဲ့စကားမပြောရဲတာနဲ့ပဲ ခင်ဗျားအကြောင်းလေးတွေကို အနည်းနဲ့အများကိုယ့်နည်းကိုယ့်ဟန်နဲ့စုံစမ်းဖြစ်လာတယ် တဖြည်းဖြည်းနဲ့ပိုပိုသဘောကျလာမိတယ် နောက်တော့ ခင်ဗျားကို online မှာ account add ဖြစ်သွားတယ် ခင်ဗျားလက်ခံလိုက်တယ်လေ ကျွန်တော် အတော့်ကိုပျော်ဖြစ်သွားတယ် ဒါမဲ့အဲ့တုန်းကလဲ ချက်ချင်းစကားမပြောရဲသေးပြန်ပါဘူး ဒါနဲ့ပဲ ဆက်ပြီးစောင့်ရင်းစောင့်ရင်း သတ္တိမွေးရင်းမွေးရင်းကနေ မရှိ့ရှိ့သမျှသတ္တိလေးခြစ်ကုတ်ပြီး စကားလာပြောဖြစ်တယ် ဒါနဲ့ပဲ ခင်ဗျားစာပြန်လာတယ် တော်တော့်ကိုပျော်သွားတာ အဲ့နောက်တော့စကားလေးတွေပြောရင်းပြောရင်းကနေ နည်း"လေးကြာလာတော့ ကျွန်တော်အတွေးထဲမှာ တစ်ခြားတစ်ယောက်များဦးသွားရင်ငါရင်ကျိုးရချည်ရဲ့ဆိုပြီး ဖြစ်သွားတယ် နောက်တော့ပစပ်ကနေတိုက်ရိုက်မပြောရဲတော့ ဒီလို project လေးရေးပြီး ဖွင့်ပြောရတာပါ "ကျွန်တော်လေ ခင်ဗျားကိုချစ်တယ် 🥺 သူများလက်ထဲအရင်ဦးပြီးပါသွားမှာကြောက်လို့ပါဗျာ"အမြဲတမ်း ခင်ဗျားရဲ့အနားလေးမှာအရိပ်လိုဆိုးတူကောင်းဖက်လိုက်ပေးမှာမို့ / အများကြီးလဲချစ်ပေးအုံးမှာမို့ သံသယကင်းကင်းနဲ့ချစ်နိုင်ပါတယ်ဗျ 🥺 💖
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function moveButton() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    function startLoveMeter() {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'block';
+
+      let count = 0;
+      const statusText = document.getElementById('statusText');
+      const percentText = document.getElementById('percentText');
+
+      const timer = setInterval(() => {
+        count += Math.floor(Math.random() * 15) + 8;
+        
+        if (count > 100 && count < 500) {
+          statusText.innerText = "It's growing fast! 🚀";
+        } else if (count >= 500 && count < 900) {
+          statusText.innerText = "Almost maximum capacity! 💖";
+        } else if (count >= 900) {
+          statusText.innerText = "OVERFLOWING WITH LOVE! 🔥";
+        }
+
+        if (count >= 1000) {
+          count = 1000;
+          clearInterval(timer);
+          setTimeout(showFinalLetter, 800);
+        }
+
+        percentText.innerText = count + "%";
+      }, 50);
+    }
+
+    function showFinalLetter() {
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
